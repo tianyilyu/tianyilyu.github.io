@@ -42,10 +42,10 @@ svg { display: block; width: 18px; height: 18px; flex-shrink: 0; }
 .skip-link { position: fixed; top: 10px; left: 16px; z-index: 5; padding: 8px 16px; background: var(--ink); color: var(--bg); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .site-header { min-height: 102px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); }
-.wordmark { display: inline-flex; align-items: center; gap: 15px; }
-.monogram { font-family: var(--serif); font-size: 31px; font-weight: 700; line-height: 1; letter-spacing: -3px; }
-.monogram span { color: var(--accent); }
-.wordmark-name { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; padding-top: 3px; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 13px; min-width: 0; }
+.brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wordmark-name { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; line-height: 1.2; }
+.wordmark-name:hover { color: var(--accent); }
 .header-controls { display: flex; align-items: center; gap: 16px; }
 .header-controls button { min-height: 36px; background: transparent; font-size: 11px; }
 .language-toggle { display: flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--sans); }
@@ -63,11 +63,10 @@ svg { display: block; width: 18px; height: 18px; flex-shrink: 0; }
 .terminal-whisper.is-visible { animation: terminal-whisper 2.2s ease both; }
 .header-controls button:hover, .wordmark:hover { color: var(--accent); }
 .hero { padding: 77px 0 66px; }
-.hero-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
-.hero-identity { min-width: 0; }
-.mascot { display: flex; flex-shrink: 0; flex-direction: column; align-items: center; gap: 10px; padding: 0; background: none; }
-.mascot-avatar { display: grid; place-items: center; width: 80px; height: 80px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
-.mascot-art { width: 64px; height: 64px; transform-origin: 50% 75%; }
+.hero-identity { min-width: 0; margin-bottom: 22px; }
+.mascot { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; padding: 0; background: none; }
+.mascot-avatar { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); transition: border-color .18s; }
+.mascot-art { width: 34px; height: 34px; transform-origin: 50% 75%; }
 .cat-outline, .cat-eyes { fill: var(--ink); }
 .cat-face { fill: var(--bg); }
 .cat-ears, .cat-nose { fill: var(--accent); }
@@ -75,8 +74,8 @@ svg { display: block; width: 18px; height: 18px; flex-shrink: 0; }
 .cat-smile { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .cat-eyes { transform-box: fill-box; transform-origin: center; animation: cat-blink 5.6s infinite; }
 .mascot.is-happy .mascot-art { animation: cat-tilt .35s ease-in-out; }
-.mascot-status { padding: 3px 8px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--ink); font-family: var(--mono); font-size: 9px; line-height: 1.6; white-space: nowrap; }
-.mascot:hover .mascot-avatar, .mascot:hover .mascot-status { border-color: var(--accent); }
+.mascot-status { color: var(--muted); font-family: var(--mono); font-size: 9px; line-height: 1.3; white-space: nowrap; }
+.mascot:hover .mascot-avatar { border-color: var(--accent); }
 .eyebrow { font-family: var(--mono); font-size: 10px; line-height: 1.6; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
 .hero-eyebrow { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .location-mark { display: inline-block; height: 5px; width: 5px; background: var(--accent); border-radius: 50%; }
@@ -179,16 +178,15 @@ kbd { font-family: var(--mono); font-size: .95em; font-weight: 400; }
 @media (max-width: 600px) {
   .site-shell { width: calc(100% - 44px); }
   .site-header { min-height: 82px; gap: 10px; }
-  .wordmark { gap: 0; }
-  .wordmark-name { display: none; }
-  .monogram { font-size: 29px; }
+  .brand-lockup { gap: 10px; }
+  .mascot-avatar { width: 38px; height: 38px; border-radius: 9px; }
+  .mascot-art { width: 30px; height: 30px; }
+  .mascot-status { display: none; }
   .header-controls { gap: 13px; }
   .header-controls button { min-height: 40px; }
   .language-toggle { padding-inline: 11px; }
   .hero { padding: 56px 0 48px; }
-  .hero-header { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .mascot { flex-direction: row; gap: 12px; }
-  .mascot-avatar { width: 72px; height: 72px; }
+  .hero-identity { margin-bottom: 18px; }
   .name-line { gap: 6px 15px; margin-top: 16px; }
   h1 { font-size: 57px; }
   .alternate-name { font-size: 13px; }

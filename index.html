@@ -10,7 +10,7 @@
     <meta property="og:description" content="LLM pretraining data, training dynamics, inference infrastructure, and agent tooling.">
     <meta property="og:url" content="https://tianyilyu.github.io/">
     <link rel="canonical" href="https://tianyilyu.github.io/">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
     <title>Tianyi Lyu · Data, training & systems</title>
     <script>
       const savedTheme = localStorage.getItem("theme");
@@ -18,17 +18,36 @@
         ? savedTheme
         : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     </script>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="app.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
-        <a class="wordmark" href="#main" aria-label="Tianyi Lyu — home" data-i18n-label="home">
-          <span class="monogram" aria-hidden="true">tl<span>.</span></span>
-          <span class="wordmark-name">TIANYI LYU</span>
-        </a>
+        <div class="brand-lockup">
+          <button class="mascot" id="mascot" type="button" aria-label="Say hello to Alex's cat; cycle its status" data-i18n-label="mascotLabel" aria-describedby="mascot-status">
+            <span class="mascot-avatar">
+              <svg class="mascot-art" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="geometricPrecision">
+                <path class="cat-outline" d="M10 12h10l8 8h8l8-8h10v30h-4v8H14v-8h-4Z"/>
+                <path class="cat-face" d="M14 16h4l10 9h8l10-9h4v24h-4v6H18v-6h-4Z"/>
+                <path class="cat-ears" d="M16 18h2l6 6h-8Zm32 0h-2l-6 6h8Z"/>
+                <g class="cat-glasses">
+                  <rect x="14" y="28" width="15" height="11" rx="2"/>
+                  <rect x="35" y="28" width="15" height="11" rx="2"/>
+                  <path d="M29 32h6M10 30h4m36 0h4"/>
+                </g>
+                <g class="cat-eyes"><path d="M20 31h3v5h-3Zm21 0h3v5h-3Z"/></g>
+                <path class="cat-nose" d="M29 39h6l-3 3Z"/>
+                <path class="cat-smile" d="M28 43h3v-2h2v2h3"/>
+              </svg>
+            </span>
+          </button>
+          <div class="brand-text">
+            <a class="wordmark-name" href="#main" aria-label="Tianyi Lyu — home" data-i18n-label="home">TIANYI LYU</a>
+            <span class="mascot-status" id="mascot-status" role="status">reading Megatron gradients</span>
+          </div>
+        </div>
         <nav class="header-controls" aria-label="Preferences" data-i18n-label="preferences">
           <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Chinese">
             <span class="language-en" lang="en">EN</span>
@@ -49,32 +68,12 @@
 
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-header">
-            <div class="hero-identity">
-              <p class="eyebrow hero-eyebrow"><span class="location-mark" aria-hidden="true"></span><span data-i18n="location">Hong Kong · HKU MDASC</span></p>
-              <div class="name-line">
-                <h1 id="hero-title" data-i18n="name">Tianyi Lyu</h1>
-                <span class="alternate-name" data-i18n="alternateName" lang="zh-CN">Alex · 吕天一</span>
-              </div>
+          <div class="hero-identity">
+            <p class="eyebrow hero-eyebrow"><span class="location-mark" aria-hidden="true"></span><span data-i18n="location">Hong Kong · HKU MDASC</span></p>
+            <div class="name-line">
+              <h1 id="hero-title" data-i18n="name">Tianyi Lyu</h1>
+              <span class="alternate-name" data-i18n="alternateName" lang="zh-CN">Alex · 吕天一</span>
             </div>
-            <button class="mascot" id="mascot" type="button" aria-label="Say hello to Alex's cat; cycle its status" data-i18n-label="mascotLabel" aria-describedby="mascot-status">
-              <span class="mascot-avatar">
-                <svg class="mascot-art" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="geometricPrecision">
-                  <path class="cat-outline" d="M10 12h10l8 8h8l8-8h10v30h-4v8H14v-8h-4Z"/>
-                  <path class="cat-face" d="M14 16h4l10 9h8l10-9h4v24h-4v6H18v-6h-4Z"/>
-                  <path class="cat-ears" d="M16 18h2l6 6h-8Zm32 0h-2l-6 6h8Z"/>
-                  <g class="cat-glasses">
-                    <rect x="14" y="28" width="15" height="11" rx="2"/>
-                    <rect x="35" y="28" width="15" height="11" rx="2"/>
-                    <path d="M29 32h6M10 30h4m36 0h4"/>
-                  </g>
-                  <g class="cat-eyes"><path d="M20 31h3v5h-3Zm21 0h3v5h-3Z"/></g>
-                  <path class="cat-nose" d="M29 39h6l-3 3Z"/>
-                  <path class="cat-smile" d="M28 43h3v-2h2v2h3"/>
-                </svg>
-              </span>
-              <span class="mascot-status" id="mascot-status" role="status">reading Megatron gradients</span>
-            </button>
           </div>
           <p class="hero-intro" data-i18n="intro">I go by Alex. I'm a Data Science master's student at HKU who wandered from FinTech into LLM pretraining and systems. I like building pipelines that stay honest at scale—and small tools that take the friction out of how I work.</p>
           <div class="social-links" aria-label="Find me online" data-i18n-label="socialLinks">
