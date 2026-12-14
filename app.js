@@ -2,82 +2,76 @@
 
 const copy = {
   en: {
-    title: "Tianyi Lyu · Data, training & systems",
-    description: "Tianyi Lyu — HKU Master of Data Science student working on LLM pretraining data, training dynamics, inference infrastructure, and agent tooling.",
-    skip: "Skip to content", home: "Tianyi Lyu — home", preferences: "Preferences",
+    home: "Tianyi Lyu — home", preferences: "Preferences",
     languageToggle: "Switch to Chinese", switchToDark: "Switch to dark theme", switchToLight: "Switch to light theme",
     light: "Light", dark: "Dark", openTerminal: "Open terminal", closeTerminal: "Close terminal",
-    location: "Hong Kong · HKU MDASC", name: "Tianyi Lyu", alternateName: "Alex · 吕天一",
-    intro: "I go by Alex. I'm a Data Science master's student at HKU who wandered from FinTech into LLM pretraining and systems. I like building pipelines that stay honest at scale—and small tools that take the friction out of how I work.",
     mascotLabel: "Say hello to Alex's cat; cycle its status",
     mascotStatuses: ["reading Megatron gradients", "shipping MCP apps", "wandering around HKU"],
-    socialLinks: "Find me online", email: "Email", cvLabel: "CV", paperHeading: "Technical report", contributor: "Contributor",
-    tokens: "13.36T tokens", paperDescription: "Worked on the pretraining data curation and training diagnostics behind InfiX-V1, a 209B/A14B MoE trained on 13.36T tokens (listed alphabetically as Tianyi Lyu).",
-    modelWeights: "Model weights: InfiX-ai/InfiX-V1-base", projectsHeading: "Open source", selectedWork: "Selected work",
-    agentTooling: "Agent tooling", verifiedAutomation: "Verified automation", architecture: "Architecture",
-    deckDescription: "Built because I wanted Gemini to plan and review while Codex handles heavy multi-file execution in an observable side pane—without hitting Antigravity's 180s MCP timeout. Ships as a zero-Node MCP App with effort locks and multi-relay support.",
-    attestDescription: "Built because filling out the same ATS portals by hand is tedious, and letting an LLM freewheel on your résumé is worse. Grounds every field in SHA-256-pinned facts, inspects forms via Playwright, and requires explicit human gates before saving or submitting.",
-    asyncExecution: "Async execution", noNode: "No Node runtime", humanGates: "Human approval gates",
-    experienceHeading: "Experience", xhs: "Xiaohongshu", tencent: "Tencent", infixDates: "May 2026 — Nov 2026", xhsDates: "Feb 2026 — May 2026", tencentDates: "Aug 2025 — Feb 2026",
-    infixRole: "LLM Pretraining Data & Algorithm Intern", xhsRole: "LLM Algorithm Engineering Intern", tencentRole: "Backend Development Intern",
-    infixDescription: "Worked across the pretraining data stack—multimodal OCR and dedup, math corpus governance, execution-verified code synthesis—and wrote per-document offline gradient diagnostics in Megatron-LM.",
-    xhsDescription: "Adapted SGLang pipeline parallelism and dual-path FP8 quantization for a 343B MoE, verified inference determinism across eval suites, and wired pretraining mixture lineage into eval dashboards.",
-    tencentDescription: "Built stdio MCP ops services and contributed to a tRPC-Go ReAct diagnostic agent for cloud troubleshooting.",
-    educationHeading: "Education", hku: "The University of Hong Kong", hkuDegree: "Master of Data Science", szu: "Shenzhen University", szuDegree: "B.Econ. in Financial Technology",
-    press: "Press", forTerminal: "for terminal", terminalIntro: "A compact index of what I build and where I've worked. Type help to explore.",
-    commandOutput: "Command output", commandInput: "Terminal command", commandPlaceholder: "Type a command…", runCommand: "Run command",
-    autocomplete: "autocomplete", history: "history", closeHint: "close", enterPage: "Enter page →", terminalWhisper: ">_ Terminal",
+    socialLinks: "Find me online",
+    modelWeights: "Model weights: InfiX-ai/InfiX-V1-base",
+    architecture: "Architecture",
+    commandOutput: "Command output", commandPlaceholder: "Type a command…", runCommand: "Run command",
     intro_whoami: "Alex (Tianyi Lyu) · HKU MDASC",
-    intro_focus: "LLM pretraining data · training dynamics · agent tooling",
-    intro_hint: "Type 'help' below, or close to browse the page.",
+    intro_focus: "LLM pretraining data · training dynamics",
+    intro_hint: "Try trace, projects or cv. Type help for the full list.",
     help_help: "Show available commands", help_whoami: "About me", help_paper: "InfiX-V1 technical report", help_projects: "Open-source projects",
     help_experience: "Internship experience", help_links: "Find me online", help_lang: "Switch language · lang [en|zh]", help_theme: "Switch theme · theme [light|dark]",
+    help_focus: "Research interests", help_hint: "Suggested commands", help_cat: "Say hello to the cat", help_trace: "Try a synthetic gradient example",
+    openTrace: "Adjust the gradient", traceMean: "Mean",
     help_cv: "Open résumé PDF", help_clear: "Clear the output", help_close: "Close the terminal",
-    terminalWhoami: "Tianyi (Alex) Lyu · HKU MDASC (2026–2028)\nFinTech undergrad → LLM pretraining data, training dynamics, and agent tooling.",
-    terminalDeck: "Observable async Codex execution inside Antigravity, zero-Node MCP App, 3-mode effort locks.",
-    terminalAttest: "SHA-256 résumé grounding, Playwright DOM inspection, explicit save/submit gates & readback.",
+    terminalWhoami: "Tianyi (Alex) Lyu · HKU Master of Data Science (2026–2028)\nFinancial technology → LLM pretraining",
     languageSet: "Language: English.", themeSet: "Theme:",
     unknownCommand: "Unknown command:", tryHelp: "Type help for available commands.", usage: "Usage:",
   },
   zh: {
-    title: "吕天一 · 数据、训练与系统",
-    description: "吕天一，香港大学数据科学硕士在读，关注大模型预训练数据、训练动力学、推理基础设施与智能体工具。",
+    title: "吕天一 · 大模型预训练数据与训练动力学",
+    description: "吕天一（Alex），香港大学数据科学硕士在读。关注大模型预训练数据与训练动力学，也开发方便核对自动化结果的开源工具。",
     skip: "跳转至正文", home: "吕天一 — 首页", preferences: "偏好设置",
     languageToggle: "Switch to English", switchToDark: "切换至深色主题", switchToLight: "切换至浅色主题",
     light: "浅色", dark: "深色", openTerminal: "打开终端", closeTerminal: "关闭终端",
     location: "香港 · 港大数据科学硕士", name: "吕天一", alternateName: "Alex · Tianyi Lyu",
-    intro: "英文名 Alex，港大数据科学硕士在读。本科读的是金融科技，后来一路写进了大模型预训练数据和系统里。比起堆指标，我更在意大规模训练里什么真正经得起验证，平时也顺手造些能省掉重复劳动的小工具。",
+    intro: "我本科读的是金融科技，后来做起了大模型预训练。我关心数据怎样影响模型。训练出现异常时，能从成千上万篇文档里找到值得排查的那一篇吗？",
     mascotLabel: "和 Alex 的猫打招呼，切换状态",
     mascotStatuses: ["在看梯度曲线", "搓开源小工具中", "港大散步中"],
-    socialLinks: "联系与主页", email: "邮箱", cvLabel: "简历", paperHeading: "技术报告", contributor: "贡献者",
-    tokens: "13.36T tokens", paperDescription: "参与开源模型 InfiX-V1 的预训练语料治理与训练诊断，技术报告按姓名字母序署名 Tianyi Lyu。",
+    socialLinks: "联系与主页", email: "邮箱", cvLabel: "简历", paperHeading: "技术报告", contributor: "贡献者 · 附录 A",
+    tokens: "13.36T tokens", paperDescription: "我参与了预训练语料治理，并基于 Megatron-LM 开发了离线工具，逐篇检查文档的梯度。",
     modelWeights: "模型权重：InfiX-ai/InfiX-V1-base", projectsHeading: "开源项目", selectedWork: "项目选集",
     agentTooling: "智能体工具", verifiedAutomation: "可验证自动化", architecture: "架构要点",
-    deckDescription: "起因很简单：想让 Gemini 专注架构规划与最终验收，让 Codex 在侧边栏修改多文件、跑测试，同时绕开 180 秒 MCP 超时限制。做成了无需额外 Node 环境的单文件 MCP App，支持三档推理预算控制与多路中继切换。",
-    attestDescription: "手工填各家网申表单实在枯燥，而放任大模型自由发挥改简历又太危险。这个 CLI 把每一栏填写严格锚定在带 SHA-256 校验的本地事实源上，配合 Playwright 解析表单、人工确认和回读存证，让每次投递都有据可查。",
-    asyncExecution: "异步执行", noNode: "零 Node 运行时", humanGates: "人工确认闸门",
+    deckDescription: "我想在 Antigravity 里直接看 Codex 改了哪些文件。现在打开侧边栏，就能实时查看代码变更，随时给运行中的任务补充指令。",
+    attestDescription: "每次网申都要重复填简历，我就写了这个本地命令行工具。它在上传前校验 PDF，检测表单变化，保存后再读一遍页面，核对写入的字段。",
+    asyncExecution: "异步执行", noNode: "无需 Node 环境", readback: "保存后回读",
     experienceHeading: "实习经历", xhs: "小红书", tencent: "腾讯", infixDates: "2026.05 — 2026.11", xhsDates: "2026.02 — 2026.05", tencentDates: "2025.08 — 2026.02",
     infixRole: "大模型预训练数据与算法实习生", xhsRole: "大模型算法工程实习生", tencentRole: "后台开发实习生",
-    infixDescription: "参与预训练全链路数据建设与训练诊断：覆盖多模态 OCR 与去重、数学语料治理、基于执行验证的代码合成，以及 Megatron-LM 逐文档离线梯度扫描。",
-    xhsDescription: "面向 343B MoE 适配 SGLang 流水线并行与双路径 FP8 量化，在百余个评测集上排查确定性推理差异，并打通预训练数据配比与评测血缘追踪。",
-    tencentDescription: "编写面向云上运维的 stdio MCP 服务，并参与基于 tRPC-Go 的 ReAct 故障诊断智能体开发。",
+    infixDescription: "我做过多模态 OCR 与去重、数学语料清洗，也通过实际运行来验证合成代码，并用逐篇梯度扫描排查训练异常。",
+    xhsDescription: "我为 343B MoE 适配了 SGLang 流水线并行和两种 FP8 量化方案，验证推理的可复现性，并把评测结果与预训练数据配比关联起来。",
+    tencentDescription: "我开发了云运维 MCP 工具，并参与了基于 tRPC-Go 的 ReAct 故障诊断智能体开发。",
     educationHeading: "教育背景", hku: "香港大学", hkuDegree: "数据科学硕士（MDASC）", szu: "深圳大学", szuDegree: "金融科技 · 经济学学士",
-    press: "按", forTerminal: "打开终端", terminalIntro: "这里是我折腾过的东西的极简索引。输入 help 查看可用命令。",
+    press: "按", forTerminal: "打开终端", terminalIntro: "输入 trace 试试梯度实验，输入 cat 和猫打招呼，或用 help 查看全部命令。",
     commandOutput: "命令输出", commandInput: "终端命令", commandPlaceholder: "输入命令…", runCommand: "执行命令",
-    autocomplete: "自动补全", history: "历史命令", closeHint: "关闭", enterPage: "浏览主页 →", terminalWhisper: ">_ 终端",
+    autocomplete: "自动补全", history: "历史命令", closeHint: "关闭", enterPage: "返回主页 →", terminalWhisper: ">_ 终端",
     intro_whoami: "吕天一（Alex）· 香港大学数据科学硕士",
-    intro_focus: "大模型预训练数据 · 训练动力学 · 智能体工具",
-    intro_hint: "输入 help 查看命令，或关闭窗口浏览完整主页。",
+    intro_focus: "大模型预训练数据 · 训练动力学",
+    intro_hint: "试试 trace、projects 或 cv。输入 help 查看全部命令。",
     help_help: "查看可用命令", help_whoami: "关于我", help_paper: "InfiX-V1 技术报告", help_projects: "开源项目",
     help_experience: "实习经历", help_links: "联系与主页", help_lang: "切换语言 · lang [en|zh]", help_theme: "切换主题 · theme [light|dark]",
+    help_focus: "研究兴趣", help_hint: "推荐命令", help_cat: "和猫打招呼", help_trace: "试试合成梯度示例",
+    openTrace: "调整梯度", traceMean: "平均值", weights: "模型权重",
+    traceTitle: "为什么要逐篇看梯度？", traceLabel: "技术札记 · 合成示例",
+    traceSetup: "假设三篇文档权重相同，只看梯度的一个分量。文档 A 贡献 +1，B 贡献 +7。如果 C 的方向相反，会发生什么？",
+    traceControl: "文档 C",
+    traceNote: "当 C 取 −8 时，三者的平均值恰好为零，尽管 B 和 C 的贡献都很大。方向相反的梯度可能互相抵消。至于一篇文档的质量，单凭梯度大小还无法判断。",
     help_cv: "查看简历 PDF", help_clear: "清空输出", help_close: "关闭终端",
-    terminalWhoami: "吕天一（Alex）· 香港大学数据科学硕士（2026–2028）\n金融科技本科出身，目前聚焦大模型预训练数据、训练动力学与智能体工具。",
-    terminalDeck: "Antigravity 异步 Codex 调度、零 Node 依赖 MCP App、三档推理预算锁。",
-    terminalAttest: "SHA-256 事实源锚定、Playwright 表单解析、显式保存/提交人工闸门与回读存证。",
+    terminalWhoami: "吕天一（Alex）· 香港大学数据科学硕士（2026–2028）\n金融科技 → 大模型预训练",
     languageSet: "语言：简体中文。", themeSet: "主题：",
     unknownCommand: "未知命令：", tryHelp: "输入 help 查看可用命令。", usage: "用法：",
   },
 };
+
+// The English HTML is also the no-script version. Capture it before switching languages.
+copy.en.title = document.title;
+copy.en.description = document.querySelector('meta[name="description"]').content;
+const translatedElements = document.querySelectorAll("[data-i18n]");
+for (const element of translatedElements) copy.en[element.dataset.i18n] = element.textContent;
 
 const root = document.documentElement;
 const languageToggle = document.querySelector("#language-toggle");
@@ -90,12 +84,18 @@ const terminalBody = document.querySelector("#terminal-body");
 const terminalWhisper = document.querySelector("#terminal-whisper");
 const mascot = document.querySelector("#mascot");
 const mascotStatus = document.querySelector("#mascot-status");
+const trace = document.querySelector("#trace");
+const traceValue = document.querySelector("#trace-value");
+const traceResult = document.querySelector("#trace-result");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const cvPaths = { en: "assets/Tianyi-Lyu-CV.pdf", zh: "assets/Tianyi-Lyu-CV-ZH.pdf" };
-const commandNames = ["help", "whoami", "paper", "projects", "experience", "links", "cv", "lang", "theme", "clear", "close"];
+const commandNames = ["help", "whoami", "focus", "paper", "trace", "projects", "experience", "links", "cv", "cat", "hint", "lang", "theme", "clear", "close"];
 const commandHistory = [];
 const entries = [];
-let language = localStorage.getItem("language") === "zh" ? "zh" : "en";
+const params = new URLSearchParams(location.search);
+const requested = params.get("lang");
+let language = ["zh", "en"].includes(requested) ? requested : (readPreference("language") === "zh" ? "zh" : "en");
+let manualTheme = ["dark", "light"].includes(savedTheme);
 let historyIndex = 0;
 let draft = "";
 let returnFocus;
@@ -104,6 +104,29 @@ let introActive = false;
 let introTyping = false;
 let introTimer;
 let beaconTimer;
+let mascotTimer;
+
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Keep the choice in memory. */ }
+}
+
+function traceEquation(value) {
+  const sum = 1 + 7 + value;
+  const mean = sum % 3 === 0 ? `= ${sum / 3}` : `≈ ${(sum / 3).toFixed(2)}`;
+  return `(1 + 7 ${value < 0 ? "−" : "+"} ${Math.abs(value)}) / 3 ${mean}`;
+}
+
+function renderTrace() {
+  traceResult.value = `${copy[language].traceMean}  ${traceEquation(traceValue.valueAsNumber)}`;
+}
+
+function revealTrace() {
+  if (location.hash === "#trace") trace.open = true;
+}
+
+traceValue.parentElement.hidden = false;
+traceValue.addEventListener("input", renderTrace);
+window.addEventListener("hashchange", revealTrace);
 
 function renderTheme() {
   const dark = root.dataset.theme === "dark";
@@ -122,7 +145,7 @@ function renderLanguage() {
   document.querySelector('meta[name="description"]').content = text.description;
   document.querySelector('meta[property="og:title"]').content = text.title;
   document.querySelector('meta[property="og:description"]').content = text.description;
-  document.querySelectorAll("[data-i18n]").forEach(element => {
+  translatedElements.forEach(element => {
     element.textContent = text[element.dataset.i18n];
   });
   document.querySelectorAll("[data-i18n-label]").forEach(element => {
@@ -135,19 +158,24 @@ function renderLanguage() {
   document.querySelector("#cv-link").href = cvPaths[language];
   mascotStatus.textContent = text.mascotStatuses[mascotStatusIndex];
   languageToggle.setAttribute("aria-label", text.languageToggle);
+  renderTrace();
   renderTheme();
   renderTerminal();
 }
 
 function setLanguage(nextLanguage) {
   language = nextLanguage;
-  localStorage.setItem("language", language);
+  remember("language", language);
+  const url = new URL(location.href);
+  url.searchParams.set("lang", language);
+  if (url.protocol !== "file:") history.replaceState(history.state, "", url);
   renderLanguage();
 }
 
 function setTheme(theme) {
   root.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
+  manualTheme = true;
+  remember("theme", theme);
   renderTheme();
 }
 
@@ -160,28 +188,34 @@ function outputFor(entry) {
   switch (entry.name) {
     case "help": return [commandNames.map(name => `${name.padEnd(13)}${text[`help_${name}`]}`).join("\n")];
     case "whoami": return [text.terminalWhoami];
+    case "focus": return [text.intro_focus];
+    case "hint": return [text.intro_hint];
+    case "cat": return [`=^..^=  ${text.mascotStatuses[entry.status]}`];
+    case "trace": return [text.traceLabel, text.traceSetup, traceEquation(-8), text.traceNote,
+      { label: `${text.openTrace} →`, href: "#trace" }];
     case "cv": return [
       { label: "Tianyi-Lyu-CV.pdf ↗", href: cvPaths.en },
       { label: "Tianyi-Lyu-CV-ZH.pdf ↗", href: cvPaths.zh },
     ];
     case "paper": return [
       "InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence",
-      `209B/A14B MoE · ${text.tokens}\n${text.contributor}: Tianyi Lyu`,
+      `209B/A14B MoE · ${text.tokens}`,
+      { label: `Tianyi Lyu · ${text.contributor} ↗`, href: document.querySelector(".contributor-label").href },
       { label: "arXiv:2611.41324 ↗", href: "https://arxiv.org/abs/2611.41324" },
       { label: "InfiX-ai/InfiX-V1-base ↗", href: "https://huggingface.co/InfiX-ai/InfiX-V1-base" },
     ];
     case "projects": return [
       { label: "antigravity-codex-deck ↗", href: "https://github.com/tianyilyu/antigravity-codex-deck" },
-      text.terminalDeck,
+      text.deckDescription,
       { label: "cv-attest ↗", href: "https://github.com/tianyilyu/cv-attest" },
-      text.terminalAttest,
+      text.attestDescription,
     ];
     case "experience": return [
       `InfiX.ai · ${text.infixDates}\n${text.infixRole}\n\n${text.xhs} · hi-lab · ${text.xhsDates}\n${text.xhsRole}\n\n${text.tencent} · TEG · ${text.tencentDates}\n${text.tencentRole}`,
     ];
     case "links": return [
       { label: "GitHub ↗", href: "https://github.com/tianyilyu" },
-      { label: "arXiv ↗", href: "https://arxiv.org/abs/2611.41324" },
+      { label: "InfiX-V1 ↗", href: "https://arxiv.org/abs/2611.41324" },
       { label: "LinkedIn ↗", href: "https://www.linkedin.com/in/tianyi-lyu-32abb82a0" },
       { label: "Alextianyi2004@outlook.com ↗", href: "mailto:Alextianyi2004@outlook.com" },
     ];
@@ -212,6 +246,14 @@ function renderTerminal() {
         const link = document.createElement("a");
         link.href = line.href;
         link.textContent = line.label;
+        if (line.href === "#trace") {
+          link.addEventListener("click", () => {
+            trace.open = true;
+            returnFocus = traceValue;
+            closeTerminal();
+            trace.scrollIntoView();
+          });
+        }
         if (entry.name === "cv") {
           link.target = "_blank";
           link.rel = "noopener";
@@ -309,6 +351,9 @@ function runCommand(rawCommand) {
   const entry = { command, name };
   if (!commandNames.includes(name)) {
     entry.kind = "unknown";
+  } else if (name === "cat") {
+    cycleMascot();
+    entry.status = mascotStatusIndex;
   } else if (name === "lang") {
     if (args.length > 1 || (args[0] && !["en", "zh"].includes(args[0]))) {
       entry.kind = "usage";
@@ -331,11 +376,15 @@ function runCommand(rawCommand) {
 
 languageToggle.addEventListener("click", () => setLanguage(language === "en" ? "zh" : "en"));
 themeToggle.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
-mascot.addEventListener("click", () => {
+function cycleMascot() {
   mascotStatusIndex = (mascotStatusIndex + 1) % copy[language].mascotStatuses.length;
   mascotStatus.textContent = copy[language].mascotStatuses[mascotStatusIndex];
+  clearTimeout(mascotTimer);
+  mascotStatus.classList.add("is-visible");
+  mascotTimer = setTimeout(() => mascotStatus.classList.remove("is-visible"), 2600);
   if (!reducedMotion.matches) mascot.classList.add("is-happy");
-});
+}
+mascot.addEventListener("click", cycleMascot);
 mascot.addEventListener("animationend", event => {
   if (event.animationName === "cat-tilt") mascot.classList.remove("is-happy");
 });
@@ -343,7 +392,7 @@ reducedMotion.addEventListener("change", event => {
   if (event.matches) completeIntro();
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", event => {
-  if (!localStorage.getItem("theme")) {
+  if (!manualTheme) {
     root.dataset.theme = event.matches ? "dark" : "light";
     renderTheme();
   }
@@ -360,7 +409,6 @@ terminal.addEventListener("close", () => {
   completeIntro();
   if (introActive) {
     introActive = false;
-    sessionStorage.setItem("introSeen", "1");
     terminalToggle.classList.add("is-beacon");
     terminalWhisper.classList.add("is-visible");
     beaconTimer = setTimeout(() => terminalWhisper.classList.remove("is-visible"), 2200);
@@ -387,6 +435,7 @@ document.querySelector("#terminal-form").addEventListener("submit", event => {
 });
 terminalInput.addEventListener("input", completeIntro);
 terminalInput.addEventListener("keydown", event => {
+  if (event.isComposing) return;
   completeIntro();
   if (event.key === "ArrowUp" || event.key === "ArrowDown") {
     event.preventDefault();
@@ -396,7 +445,8 @@ terminalInput.addEventListener("keydown", event => {
     terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
   } else if (event.key === "Tab" && !event.shiftKey && terminalInput.value.trim() && !/\s/.test(terminalInput.value)) {
     const matches = commandNames.filter(name => name.startsWith(terminalInput.value.toLowerCase()));
-    if (!matches.length) return;
+    if (!matches.length || matches.includes(terminalInput.value.toLowerCase())) return;
+    if (matches.length > 1 && entries.at(-1)?.kind === "completions" && entries.at(-1).command === terminalInput.value) return;
     event.preventDefault();
     if (matches.length === 1) {
       terminalInput.value = matches[0];
@@ -408,6 +458,7 @@ terminalInput.addEventListener("keydown", event => {
 });
 
 renderLanguage();
-if ((!sessionStorage.getItem("introSeen") || new URLSearchParams(window.location.search).get("intro") === "1") && !reducedMotion.matches) {
+revealTrace();
+if (params.get("intro") === "1" && !location.hash && !reducedMotion.matches) {
   startIntro();
 }

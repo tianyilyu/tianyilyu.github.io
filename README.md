@@ -1,52 +1,51 @@
-# Tianyi Lyu
+# Tianyi Lyu · 吕天一
 
-A bilingual personal website at [tianyilyu.github.io](https://tianyilyu.github.io), covering pretraining data, LLM infrastructure, research, and open-source work.
+[English](https://tianyilyu.github.io/?lang=en) · [简体中文](https://tianyilyu.github.io/?lang=zh) · [Gradient experiment](https://tianyilyu.github.io/?lang=en#trace) · [GitHub profile](https://github.com/tianyilyu)
 
-Plain HTML, CSS, and JavaScript with system fonts and no external dependencies or build step.
+My personal site covers LLM pretraining data, training dynamics and the open-source tools I use. It runs on static HTML, CSS and JavaScript with system fonts. No build step, tracking scripts or third-party runtime dependencies.
 
-## Run locally
+## Local preview
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000`.
+Open [localhost](http://127.0.0.1:8000/). GitHub Pages serves the root of `main` directly.
 
-## Controls
+## Reading and sharing
 
-- **EN / 中文** switches all interface copy and saves the language preference. Project names, organizations, and the report title retain their original names.
-- **Light / Dark** switches the theme and saves the preference. The initial theme follows the system setting; system changes remain active until a theme is explicitly selected.
-- **>_** or **/** opens the terminal. Escape, the close button, a backdrop click, or `close` closes it.
-- The first visit per session opens a 1.65-second typing intro. **Enter page →** dismisses it immediately; typing completes the sequence. Closing points to the header terminal control for 2.2 seconds. Reduced motion skips the intro; mobile intro opening leaves the keyboard closed. Use `?intro=1` to replay it.
-- The glasses-cat avatar and its status pill cycle through three bilingual statuses. The avatar blinks and tilts with reduced-motion support.
-- **CV / 简历** opens the public résumé PDF in the selected language.
-- **Tab** completes a command prefix. Up and Down navigate command history and restore an unfinished command.
+- Use `?lang=en` or `?lang=zh` to share a language. An explicit link takes precedence over the saved language for that visit. The language switch updates the URL and the selected public CV.
+- Link directly to `#paper`, `#trace`, `#projects`, `#experience` or `#education`. The gradient example uses three synthetic scalar contributions with equal weights. Move the slider to see how opposing contributions cancel.
+- The first visit opens the page directly. The optional [typing intro](https://tianyilyu.github.io/?intro=1) skips playback for section links and reduced motion. The glasses cat cycles through three statuses.
+- The theme follows the system until manually selected. If browser storage is unavailable, the controls still work for the current page. With JavaScript disabled, English content and both public CVs remain available.
+
+## Terminal
+
+Press `/` or use the `>_` button. Try `trace`, `cat` or `help`. Tab completes a prefix. Up and Down recall commands and restore unfinished input. Escape, the backdrop and the close button dismiss the dialog.
 
 | Command | Action |
 | --- | --- |
-| `help` | List available commands |
-| `whoami` | Show a short introduction |
-| `paper` | Show the InfiX-V1 report and model links |
-| `projects` | Show the two open-source projects |
-| `experience` | Show internship roles and dates |
-| `links` | Show GitHub, arXiv, LinkedIn, and email |
-| `cv` | Open links to both English and Chinese résumé PDFs |
-| `lang [en|zh]` | Toggle the language or select it explicitly |
-| `theme [light|dark]` | Toggle the theme or select it explicitly |
-| `clear` | Clear terminal output; keep command history |
-| `close` | Close the terminal and restore focus |
+| `help`, `hint` | List commands or see a few suggestions |
+| `whoami`, `focus` | Show my background or research interests |
+| `paper` | Open the InfiX-V1 paper, contributor list or model weights |
+| `trace` | See a worked example and jump to the interactive version |
+| `projects`, `experience` | Browse projects or internships |
+| `links`, `cv` | Find contact links or both public résumé PDFs |
+| `cat` | Change the glasses cat’s status |
+| `lang [en\|zh]` | Toggle or select the language |
+| `theme [light\|dark]` | Toggle or select the theme |
+| `clear`, `close` | Clear the output or close the terminal |
 
-## Files
+## Maintenance
 
-- `index.html` — semantic page, metadata, and terminal dialog.
-- `styles.css` — responsive layout, themes, focus states, and reduced-motion support.
-- `app.js` — translations, saved preferences, and terminal interactions.
-- `favicon.svg` — theme-adaptive glasses-cat mascot.
-- `assets/Tianyi-Lyu-CV.pdf`, `assets/Tianyi-Lyu-CV-ZH.pdf` — public résumé PDFs.
-- `.nojekyll` — direct static serving on GitHub Pages.
+The English page in `index.html` supplies the default copy. Pair its `data-i18n` keys with Chinese text in `app.js`. Terminal-only strings live in `app.js` and both themes use `styles.css`. Update asset query versions when changing the script or stylesheet. The share preview is `assets/share.png` (1200 × 630).
 
-Edit English and Chinese copy together in `app.js`. Keep the default English markup in `index.html` synchronized for readers without JavaScript.
+Only sanitized, public PDFs belong in `assets/`. Check both rendered pages, extracted text, metadata and link targets before replacing a CV. Keep private contact details and source files outside the repository.
 
-## Publish
+The optional browser check needs Python and Playwright with Chromium. It starts and stops its own loopback server. Run it from a virtual environment.
 
-Use GitHub Pages **Deploy from a branch**, with **main** and **/ (root)**. The repository is ready for direct static hosting; publication is a separate manual step.
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/smoke.py
+```
