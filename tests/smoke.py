@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -21,6 +22,7 @@ def check(browser, base):
     dialog = page.locator('#terminal')
     field = page.locator('#terminal-input')
     output = page.locator('#terminal-output')
+    details = page.locator('#experience details')
 
     def run(command):
         field.fill(command)
@@ -34,6 +36,15 @@ def check(browser, base):
         assert page.locator('html').get_attribute('data-language') == lang
         assert page.locator('html').get_attribute('data-theme') == theme
         assert page.locator('#cv-link').get_attribute('href').endswith('-ZH.pdf' if lang == 'zh' else '-CV.pdf')
+        assert details.count() == 3 and not page.locator('#experience details[open]').count()
+        for summary in details.locator('summary').all():
+            summary.press('Enter')
+        assert page.locator('#experience details[open]').count() == 3
+        label = details.first.locator('summary').inner_text()
+        page.locator('#language-toggle').click()
+        assert details.first.locator('summary').inner_text() != label
+        assert page.locator('#experience details[open]').count() == 3
+        page.locator('#language-toggle').click()
         assert page.evaluate('''() => [...document.querySelectorAll('[data-i18n]')].every(el =>
             el.textContent.trim() && el.textContent !== 'undefined') &&
             !document.querySelector('[aria-label="undefined"], [placeholder="undefined"]')''')
@@ -95,14 +106,28 @@ def check(browser, base):
     page.locator('#theme-toggle').click()
     assert page.locator('html').get_attribute('lang') == 'zh-CN'
     assert page.locator('html').get_attribute('data-theme') == 'dark'
-    for asset in ['assets/Tianyi-Lyu-CV.pdf', 'assets/Tianyi-Lyu-CV-ZH.pdf', 'assets/share.png']:
+    for asset in ['assets/Tianyi-Lyu-CV.pdf', 'assets/Tianyi-Lyu-CV-ZH.pdf']:
         assert page.request.get(base + asset).ok
     assert not errors, errors
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(base)
     assert plain.locator('.social-links a[href$=".pdf"]').count() == 2
     assert not plain.locator('#terminal-toggle').is_visible()
-    print('Passed bilingual layouts, links, terminal, gradient example, preferences and fallback checks.')
+    plain.locator('#experience summary').first.click()
+    assert plain.locator('#experience details p').first.is_visible()
+    image = plain.locator('[property="og:image"]').get_attribute('content')
+    assert image == plain.locator('[name="twitter:image"]').get_attribute('content')
+    assert plain.locator('[property="og:image:alt"]').get_attribute('content')
+    url = urlsplit(image)
+    assert url.scheme == 'https' and url.netloc == 'tianyilyu.github.io'
+    size = plain.evaluate('''async path => {
+        const img = new Image();
+        img.src = path;
+        await img.decode();
+        return [img.naturalWidth, img.naturalHeight];
+    }''', url.path + '?' + url.query)
+    assert size == [1200, 630]
+    print('Passed bilingual layouts, internship details, share card, links, terminal, gradient, preferences and fallback checks.')
 
 
 if __name__ == '__main__':

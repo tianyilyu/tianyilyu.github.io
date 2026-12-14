@@ -93,7 +93,7 @@ h1 { font-family: var(--serif); font-size: clamp(53px, 7vw, 76px); line-height: 
 .content-section { margin-top: 58px; }
 .hero + .content-section { margin-top: 0; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 16px; }
-.section-heading h2 { display: flex; gap: 14px; align-items: baseline; font-size: 12px; font-weight: 500; letter-spacing: .015em; }
+.section-heading h2 { display: flex; gap: 14px; align-items: baseline; font-size: 14px; font-weight: 500; letter-spacing: .015em; }
 .section-number { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 .section-aside { color: var(--muted); font-family: var(--mono); font-size: 10px; }
 .paper-card { position: relative; padding: 26px 30px 25px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); }
@@ -103,13 +103,21 @@ h1 { font-family: var(--serif); font-size: clamp(53px, 7vw, 76px); line-height: 
 .paper-card h3 { max-width: 640px; font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.4; letter-spacing: -.025em; text-wrap: pretty; }
 .paper-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 13px; margin-top: 18px; font-family: var(--mono); font-size: 11px; }
 .stat-divider { color: var(--muted); }
-.paper-description { margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.paper-description, .project-description, .entry-description {
+  max-width: 665px;
+  margin-top: 10px;
+  line-height: 1.75;
+  text-wrap: pretty;
+  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 34%, var(--muted));
+}
+.paper-description { margin-top: 12px; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; font-family: var(--mono); font-size: 12px; }
 
 .trace { margin-top: 10px; font-size: 14px; }
-.trace summary { padding-block: 10px; color: var(--accent); cursor: pointer; }
-.trace summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.trace summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+summary { padding-block: 10px; color: var(--accent); cursor: pointer; }
+summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .trace-body { margin-top: 6px; border-left: 2px solid var(--border); padding-left: 18px; max-width: 680px; color: var(--muted); }
 .trace-body .eyebrow { margin-bottom: 8px; font-family: var(--mono); font-size: 11px; }
 .trace-controls:not([hidden]) { display: flex; gap: 16px; align-items: center; margin-top: 10px; }
@@ -124,18 +132,20 @@ h1 { font-family: var(--serif); font-size: clamp(53px, 7vw, 76px); line-height: 
 .project-arrow { color: var(--muted); font-family: var(--sans); font-size: 19px; font-weight: 400; padding-right: 4px; transition: transform .18s; }
 .project-card h3 a:hover { color: var(--accent); }
 .project-card h3 a:hover .project-arrow { color: var(--accent); transform: translate(2px, -2px); }
-.project-card > p:not(.project-category) { max-width: 690px; margin-top: 10px; font-size: 14px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 7px 16px; list-style: none; padding: 0; margin-top: 17px; color: var(--muted); font-family: var(--mono); font-size: 11px; }
 .project-tags li { display: inline-flex; align-items: center; gap: 7px; }
 .project-tags li::before { content: ""; height: 3px; width: 3px; background: var(--border); }
 .experience-list { list-style: none; padding: 0; border-top: 1px solid var(--border); }
-.experience-list li { padding: 24px 0 25px; border-bottom: 1px solid var(--border); }
+.experience-list li { padding: 21px 0 15px; border-bottom: 1px solid var(--border); }
 .entry-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .entry-heading h3, .education-list h3 { font-size: 15px; font-weight: 500; letter-spacing: -.015em; line-height: 1.6; }
+.entry-heading h3 { font-size: 17px; }
 .company-team { font-weight: 400; color: var(--muted); }
 .entry-date { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
-.entry-role { margin-top: 5px; font-size: 12px; color: var(--muted); }
-.entry-description { max-width: 680px; margin-top: 11px; font-size: 14px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+.entry-role { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.entry-more { max-width: 665px; margin-top: 5px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.entry-more summary { width: fit-content; padding-block: 6px; font-size: 13px; line-height: 1.6; }
+.entry-more p { margin: 3px 0 8px; border-left: 2px solid var(--border); padding-left: 14px; text-wrap: pretty; }
 .education-list { list-style: none; padding: 0; border-top: 1px solid var(--border); }
 .education-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 22px; }
 .education-list p { margin-top: 4px; color: var(--muted); font-size: 12px; }
@@ -208,18 +218,21 @@ kbd { font-family: var(--mono); font-size: .95em; font-weight: 400; }
   .social-links { margin-top: 16px; gap: 4px clamp(12px, 4.3vw, 18px); }
   .content-section { margin-top: 43px; }
   .section-heading { padding-bottom: 14px; }
-  .section-heading h2 { font-size: 12px; gap: 12px; }
+  .section-heading h2 { gap: 12px; }
   .section-aside { font-size: 11px; }
   .paper-card { padding: 21px 20px 22px; }
   .paper-card h3 { font-size: 23px; line-height: 1.45; }
   .paper-stats { font-size: 10px; gap: 9px; }
   .project-card { padding-block: 22px 24px; }
   .project-card h3 { font-size: 16px; }
-  .project-card > p:not(.project-category), .entry-description { line-height: 1.75; }
   .project-tags { gap: 7px 12px; }
-  .entry-heading { flex-wrap: wrap; gap: 4px 14px; }
-  .entry-heading h3 { font-size: 15px; }
-  .entry-role { margin-top: 6px; }
+  .experience-list li { padding: 17px 0 9px; }
+  .entry-heading { flex-wrap: wrap; gap: 3px 9px; }
+  .entry-heading h3 { font-size: 16px; }
+  .entry-heading .entry-date { font-size: 10px; }
+  .entry-role { margin-top: 6px; font-size: 12px; }
+  .entry-more { margin-top: 1px; }
+  .entry-more summary { width: auto; padding-block: 12px; }
   .education-list h3 { font-size: 13px; }
   .education-list li { gap: 10px; }
   .site-footer { margin-top: 53px; padding-bottom: 25px; }

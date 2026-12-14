@@ -3,17 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tianyi (Alex) Lyu, a data science master’s student at HKU. My work spans LLM pretraining data, training dynamics and tools for inspecting automated tasks.">
+    <meta name="description" content="I’m Tianyi (Alex) Lyu, a data science master’s student at HKU. When training loss spikes, I want to know what the model just read.">
     <meta name="theme-color" content="#FAF9F6">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tianyi Lyu · LLM pretraining data &amp; training dynamics">
-    <meta property="og:description" content="Tianyi (Alex) Lyu, a data science master’s student at HKU. My work spans LLM pretraining data, training dynamics and tools for inspecting automated tasks.">
+    <meta property="og:description" content="I’m Tianyi (Alex) Lyu, a data science master’s student at HKU. When training loss spikes, I want to know what the model just read.">
     <meta property="og:url" content="https://tianyilyu.github.io/">
-    <meta property="og:image" content="https://tianyilyu.github.io/assets/share.png">
+    <meta property="og:image" content="https://tianyilyu.github.io/assets/share.png?v=2">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tianyi Lyu · LLM pretraining data and training dynamics · HKU">
+    <meta property="og:image:alt" content="Tianyi Lyu · LLM pretraining data and training dynamics. A cat in blue glasses reaches for the blue dot over the first i in Tianyi.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tianyilyu.github.io/assets/share.png?v=2">
+    <meta name="twitter:image:alt" content="Tianyi Lyu · LLM pretraining data and training dynamics. A cat in blue glasses reaches for the blue dot over the first i in Tianyi.">
     <link rel="canonical" href="https://tianyilyu.github.io/">
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
     <title>Tianyi Lyu · LLM pretraining data &amp; training dynamics</title>
@@ -27,9 +30,9 @@
         ? savedTheme
         : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     </script>
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
     <noscript><style>.header-controls, .site-footer button, .mascot { display: none; }</style></noscript>
-    <script src="app.js?v=4" defer></script>
+    <script src="app.js?v=5" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -85,7 +88,7 @@
               <span class="alternate-name" data-i18n="alternateName" lang="zh-CN">Alex · 吕天一</span>
             </div>
           </div>
-          <p class="hero-intro" data-i18n="intro">I studied financial technology before moving into LLM pretraining. I’m curious about how data shapes a model. When training goes off track, can we trace the problem back to a single document?</p>
+          <p class="hero-intro" data-i18n="intro">I studied financial technology and now work on LLM pretraining. When training loss spikes, I want to know what the model just read.</p>
           <div class="social-links" aria-label="Find me online" data-i18n-label="socialLinks">
             <a id="cv-link" href="assets/Tianyi-Lyu-CV.pdf" target="_blank" rel="noopener"><span data-i18n="cvLabel">CV</span> <span aria-hidden="true">↗</span></a>
             <noscript><a href="assets/Tianyi-Lyu-CV-ZH.pdf" lang="zh-CN">中文简历</a></noscript>
@@ -105,23 +108,23 @@
             <div class="paper-kicker"><span class="eyebrow">InfiX-V1</span><a class="contributor-label" href="https://arxiv.org/html/2611.41324v3#A1.p4"><span data-i18n="contributor">Contributor · Appendix A</span> <span aria-hidden="true">↗</span></a></div>
             <h3><span class="sr-only">InfiX-V1: </span>New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence</h3>
             <p class="paper-stats"><span>209B/A14B MoE</span><span class="stat-divider" aria-hidden="true">·</span><span data-i18n="tokens">13.36T tokens</span></p>
-            <p class="paper-description" data-i18n="paperDescription">I helped curate pretraining data and built a tool in Megatron-LM to inspect gradients offline, one document at a time.</p>
+            <p class="paper-description" data-i18n="paperDescription">I helped prepare books, math problems and code for InfiX-V1. I also built an offline tool in Megatron-LM to inspect gradients one document at a time.</p>
             <div class="paper-links">
               <a href="https://arxiv.org/abs/2611.41324">arXiv <span aria-hidden="true">↗</span></a>
               <a href="https://huggingface.co/InfiX-ai/InfiX-V1-base" aria-label="Model weights: InfiX-ai/InfiX-V1-base" data-i18n-label="modelWeights"><span data-i18n="weights">Model weights</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <details class="trace" id="trace">
-            <summary><span data-i18n="traceTitle">Why inspect gradients one document at a time?</span></summary>
+            <summary><span data-i18n="traceTitle">What can an average of zero hide?</span></summary>
             <div class="trace-body">
               <p class="eyebrow" data-i18n="traceLabel">Field note · Synthetic example</p>
-              <p data-i18n="traceSetup">Take three equally weighted documents and look at one gradient component. A contributes +1 and B contributes +7. What happens if C points the other way?</p>
+              <p data-i18n="traceSetup">Take three equally weighted documents and look at one gradient component. A contributes +1 and B contributes +7. How does C’s contribution change the average?</p>
               <div class="trace-controls" hidden>
                 <label for="trace-value" data-i18n="traceControl">Document C</label>
                 <input id="trace-value" type="range" min="-8" max="8" value="-8" step="1">
               </div>
               <output id="trace-result" for="trace-value">(1 + 7 − 8) / 3 = 0</output>
-              <p data-i18n="traceNote">At −8, the mean is zero even though two contributions are large. Opposing gradients can cancel. A large gradient alone doesn’t tell us whether the text is bad.</p>
+              <p data-i18n="traceNote">At −8, C cancels out A and B. The average alone hides how much B and C each contributed.</p>
             </div>
           </details>
         </section>
@@ -135,13 +138,13 @@
             <article class="project-card">
               <p class="eyebrow project-category" data-i18n="agentTooling">Agent tooling</p>
               <h3><a href="https://github.com/tianyilyu/antigravity-codex-deck"><span>antigravity-codex-deck</span><span class="project-arrow" aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="deckDescription">I wanted to see what Codex was changing without leaving Antigravity. The sidebar lets me follow live diffs and steer a task while it runs.</p>
+              <p class="project-description" data-i18n="deckDescription">If Codex starts editing the wrong file, I want to catch it early. I built a sidebar in Antigravity where I can watch the diff and steer the task as it runs.</p>
               <ul class="project-tags" aria-label="Architecture" data-i18n-label="architecture"><li data-i18n="asyncExecution">Async execution</li><li>MCP App</li><li data-i18n="noNode">No Node runtime</li></ul>
             </article>
             <article class="project-card">
               <p class="eyebrow project-category" data-i18n="verifiedAutomation">Verified automation</p>
               <h3><a href="https://github.com/tianyilyu/cv-attest"><span>cv-attest</span><span class="project-arrow" aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="attestDescription">I got tired of retyping my résumé on job portals. This local CLI checks the PDF before upload, flags form changes and reads back saved fields for verification.</p>
+              <p class="project-description" data-i18n="attestDescription">I’d upload my résumé, then type it all over again. I built a local CLI that checks the file, fills out supported forms and reloads the page to see what the site actually saved.</p>
               <ul class="project-tags" aria-label="Architecture" data-i18n-label="architecture"><li>SHA-256</li><li>Playwright</li><li data-i18n="readback">Save verification</li></ul>
             </article>
           </div>
@@ -153,17 +156,29 @@
             <li>
               <div class="entry-heading"><h3>InfiX.ai</h3><p class="entry-date" data-i18n="infixDates">May 2026 — Nov 2026</p></div>
               <p class="entry-role" data-i18n="infixRole">LLM Pretraining Data &amp; Algorithm Intern</p>
-              <p class="entry-description" data-i18n="infixDescription">I worked on OCR and deduplication, cleaned math corpora and checked generated code by running it. I also investigated unusual gradients in individual documents.</p>
+              <p class="entry-description" data-i18n="infixDescription">Among the high-gradient samples I reviewed, some exam questions were missing answer choices. Others were simply hard. Gradients helped me decide where to look. Reading the questions helped me decide what to keep.</p>
+              <details class="entry-more">
+                <summary data-i18n="infixDetailLabel">OCR, deduplication and code verification</summary>
+                <p data-i18n="infixExtra">I built OCR and deduplication pipelines, cleaned up math datasets and ran generated code in a sandbox to check the results.</p>
+              </details>
             </li>
             <li>
               <div class="entry-heading"><h3><span data-i18n="xhs">Xiaohongshu</span> <span class="company-team">· hi-lab</span></h3><p class="entry-date" data-i18n="xhsDates">Feb 2026 — May 2026</p></div>
               <p class="entry-role" data-i18n="xhsRole">LLM Algorithm Engineering Intern</p>
-              <p class="entry-description" data-i18n="xhsDescription">I adapted SGLang pipeline parallelism and two FP8 quantization paths for a 343B MoE, checked inference reproducibility and linked evaluation results to pretraining data mixtures.</p>
+              <p class="entry-description" data-i18n="xhsDescription">In one test, a 16B model gave the same answers twice, word for word. Some scores still changed. I compared the raw outputs and traced the differences to how the evaluator processed them.</p>
+              <details class="entry-more">
+                <summary data-i18n="xhsDetailLabel">343B MoE inference · SGLang and FP8</summary>
+                <p data-i18n="xhsExtra">I adapted SGLang’s pipeline parallelism for a 343B MoE model and implemented online and offline FP8 quantization. I also linked evaluation results to the data mix at each stage of pretraining.</p>
+              </details>
             </li>
             <li>
               <div class="entry-heading"><h3><span data-i18n="tencent">Tencent</span> <span class="company-team">· TEG</span></h3><p class="entry-date" data-i18n="tencentDates">Aug 2025 — Feb 2026</p></div>
               <p class="entry-role" data-i18n="tencentRole">Backend Development Intern</p>
-              <p class="entry-description" data-i18n="tencentDescription">I built MCP tools for cloud operations and helped develop a ReAct agent for troubleshooting with tRPC-Go.</p>
+              <p class="entry-description" data-i18n="tencentDescription">One monitoring query could fill our troubleshooting agent’s context window. To leave room for the next query, I built MCP tools that paginate long lists and plot long time series using at most 100 points per chart.</p>
+              <details class="entry-more">
+                <summary data-i18n="tencentDetailLabel">MCP services and a tRPC-Go agent</summary>
+                <p data-i18n="tencentExtra">I built eight MCP services for cloud operations and helped develop a ReAct troubleshooting agent using tRPC-Go.</p>
+              </details>
             </li>
           </ol>
         </section>
